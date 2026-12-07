@@ -26,7 +26,7 @@ duracao = 3.0
 
 # Sorteia um arquivo de imagem ou som
 #====================================
-def pegar_arq(tipo):
+def pegar_arquivo(tipo):
 	if tipo == "IMG":
 		pasta = pasta_img
 		exts = (".png", ".jpg", ".jpeg")
@@ -39,27 +39,27 @@ def pegar_arq(tipo):
 		sys.exit(1)
 
 	arqs = [f for f in os.listdir(pasta) if f.lower().endswith(exts)]
-	if not arqs:
+	if not arquivos:
 		print(f"[{nome_prog}] Erro: nenhum arquivo válido em '{pasta}'.")
 		sys.exit(1)
 
-	escolhido = random.choice(arqs)
+	escolhido = random.choice(arquivos)
 	print(f"[{tipo}] {escolhido}")
 	return os.path.join(pasta, escolhido)
 
 
 # Inicializa o mixer e toca o áudio em volume máximo
 #====================================================
-def tocar_som(arq_som):
+def tocar_som(arquivo_som):
 	mixer.init()
-	som = mixer.Sound(arq_som)
+	som = mixer.Sound(arquivo_som)
 	som.set_volume(1.0)
 	som.play()
 
 
 # Exibe a imagem em tela cheia com áudio sincronizado
 #======================================================
-def mostrar_tela(arq_img, arq_som):
+def mostrar_tela(arquivo_img, arquivo_som):
 	pygame.display.init()
 	pygame.display.set_caption(f"{nome_prog} v{ver}")
 
@@ -70,11 +70,11 @@ def mostrar_tela(arq_img, arq_som):
 	tela = pygame.display.set_mode((larg, alt), pygame.FULLSCREEN)
 	pygame.mouse.set_visible(False)
 
-	fundo = pygame.image.load(arq_img)
+	fundo = pygame.image.load(arquivo_img)
 	img_red = pygame.transform.smoothscale(fundo.convert(), (larg, alt))
 	pos = img_red.get_rect(centerx=larg // 2, centery=alt // 2)
 
-	tocar_som(arq_som)
+	tocar_som(arquivo_som)
 	inicio = time.monotonic()
 
 	rodando = True
@@ -100,8 +100,8 @@ def mostrar_tela(arq_img, arq_som):
 # Fluxo principal do programa
 #==============================
 def main():
-	img = pegar_arq("IMG")
-	som = pegar_arq("SND")
+	img = pegar_arquivo("IMG")
+	som = pegar_arquivo("SND")
 	mostrar_tela(img, som)
 
 
