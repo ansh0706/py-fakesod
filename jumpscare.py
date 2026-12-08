@@ -8,10 +8,10 @@ import time
 import pygame
 from pygame import mixer
 
-# Versão e nome do programa
-#============================
+# Nome e versão do programa
+#==========================
 nome_prog = "jumpscare"
-ver = "1.1"
+ver = "1.0"
 
 # Diretório base e pastas de mídia
 #==================================
@@ -23,10 +23,9 @@ pasta_som = os.path.join(base_dir, "Sounds")
 #===================================================
 duracao = 3.0
 
-
 # Sorteia um arquivo de imagem ou som
 #====================================
-def pegar_arquivo(tipo):
+def pegar_arq(tipo):
 	if tipo == "IMG":
 		pasta = pasta_img
 		exts = (".png", ".jpg", ".jpeg")
@@ -39,27 +38,26 @@ def pegar_arquivo(tipo):
 		sys.exit(1)
 
 	arqs = [f for f in os.listdir(pasta) if f.lower().endswith(exts)]
-	if not arquivos:
-		print(f"[{nome_prog}] Erro: nenhum arquivo válido em '{pasta}'.")
-		sys.exit(1)
-
-	escolhido = random.choice(arquivos)
+	if not arqs:
+	    print(f"[{nome_prog}] Erro: nenhum arquivo válido em '{pasta}'.")
+	    sys.exit(1)
+	
+	escolhido = random.choice(arqs)
+	
 	print(f"[{tipo}] {escolhido}")
 	return os.path.join(pasta, escolhido)
 
-
 # Inicializa o mixer e toca o áudio em volume máximo
 #====================================================
-def tocar_som(arquivo_som):
+def tocar_som(arq_som):
 	mixer.init()
-	som = mixer.Sound(arquivo_som)
+	som = mixer.Sound(arq_som)
 	som.set_volume(1.0)
 	som.play()
 
-
 # Exibe a imagem em tela cheia com áudio sincronizado
 #======================================================
-def mostrar_tela(arquivo_img, arquivo_som):
+def mostrar_tela(arq_img, arq_som):
 	pygame.display.init()
 	pygame.display.set_caption(f"{nome_prog} v{ver}")
 
@@ -70,11 +68,11 @@ def mostrar_tela(arquivo_img, arquivo_som):
 	tela = pygame.display.set_mode((larg, alt), pygame.FULLSCREEN)
 	pygame.mouse.set_visible(False)
 
-	fundo = pygame.image.load(arquivo_img)
+	fundo = pygame.image.load(arq_img)
 	img_red = pygame.transform.smoothscale(fundo.convert(), (larg, alt))
 	pos = img_red.get_rect(centerx=larg // 2, centery=alt // 2)
 
-	tocar_som(arquivo_som)
+	tocar_som(arq_som)
 	inicio = time.monotonic()
 
 	rodando = True
@@ -96,14 +94,18 @@ def mostrar_tela(arquivo_img, arquivo_som):
 	mixer.quit()
 	pygame.quit()
 
-
 # Fluxo principal do programa
 #==============================
 def main():
-	img = pegar_arquivo("IMG")
-	som = pegar_arquivo("SND")
+	img = pegar_arq("IMG")
+	som = pegar_arq("SND")
 	mostrar_tela(img, som)
 
-
 if __name__ == "__main__":
-	main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print(f"\n\nObrigado por utilizar {nome_prog} v{ver}!\n")
+    finally:
+        mixer.quit()
+        pygame.quit()
