@@ -101,6 +101,8 @@ def main():
 	som = pegar_arq("SND")
 	mostrar_tela(img, som)
 
+# Inicialização e Encerramento do Programa
+# ========================================
 if __name__ == "__main__":
     try:
         main()
