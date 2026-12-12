@@ -1,4 +1,4 @@
-# pyjumpscare
+# py-fakesod
 
 Script em Python feito para brincadeira, pensado para funcionar como "trap" em um botão ou opção de menu e dar susto em alguém. 
 
