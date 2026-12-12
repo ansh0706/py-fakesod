@@ -91,9 +91,6 @@ def mostrar_tela(arq_img, arq_som):
 				if ev.key in (pygame.K_ESCAPE, pygame.K_RETURN, pygame.K_SPACE):
 					rodando = False
 
-	mixer.quit()
-	pygame.quit()
-
 # Fluxo principal do programa
 #==============================
 def main():
@@ -106,8 +103,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except KeyboardInterrupt:
-        print(f"\n\nObrigado por utilizar {nome_prog} v{ver}!\n")
     finally:
         mixer.quit()
         pygame.quit()
