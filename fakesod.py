@@ -10,7 +10,7 @@ from pygame import mixer
 
 # Nome e versão do programa
 #==========================
-nome_prog = "jumpscare"
+nome_prog = "py-fakesod"
 ver = "1.0"
 
 # Diretório base e pastas de mídia
